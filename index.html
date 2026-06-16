@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Islamic New Year</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* MUSLIM THEME BACKGROUND */
+    background: linear-gradient(135deg, #0b3d2e, #06281e, #0f5132);
+    overflow:hidden;
+    color:white;
+}
+
+/* glowing stars */
+.star{
+    position:absolute;
+    color:#ffffff;
+    animation:twinkle linear infinite;
+    opacity:0.6;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0.2; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.5);}
+}
+
+/* glass card */
+.container{
+    width:90%;
+    max-width:850px;
+    padding:40px;
+    text-align:center;
+
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(18px);
+    border-radius:25px;
+
+    box-shadow:0 0 50px rgba(0, 255, 170, 0.15);
+    border:1px solid rgba(255,215,0,0.2);
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.moon{
+    font-size:95px;
+    animation:float 4s ease-in-out infinite;
+    text-shadow:0 0 25px gold;
+}
+
+@keyframes float{
+    50%{transform:translateY(-15px);}
+}
+
+h1{
+    font-size:2.5rem;
+    color:gold;
+    margin:10px 0;
+    text-shadow:0 0 20px gold;
+}
+
+h2{
+    font-size:1.2rem;
+    color:#d1fae5;
+    margin-bottom:20px;
+}
+
+.message{
+    text-align:left;
+    line-height:1.9;
+    font-size:1rem;
+    max-height:300px;
+    overflow:auto;
+    padding:15px;
+    border-radius:15px;
+
+    background:rgba(0,0,0,0.25);
+    border:1px solid rgba(255,215,0,0.15);
+}
+
+.message p{
+    margin-bottom:15px;
+}
+
+.btn{
+    margin-top:20px;
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:gold;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px gold;
+}
+
+.popup{
+    display:none;
+    margin-top:20px;
+    color:#ffe066;
+    font-weight:bold;
+    animation:fadeIn 1s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="moon">🌙</div>
+
+    <h1>Happy Islamic New Year</h1>
+    <h2>1448 Hijri Mubarak</h2>
+
+    <div class="message">
+        <p>🌙✨ <b>Happy Islamic New Year</b> ✨🌙</p>
+
+        <p>🤲 Ya Allah, forgive our sins and guide us to the straight path.</p>
+        <p>🤲 Ya Allah, fill our hearts with peace, Iman and happiness.</p>
+        <p>🤲 Ya Allah, bless our families with Barakah and protection.</p>
+        <p>🤲 Ya Allah, protect us from hardship, sickness and sadness.</p>
+        <p>🤲 Ya Allah, grant us halal rizq and open doors of success.</p>
+        <p>🤲 Ya Allah, accept our Duas and forgive our shortcomings.</p>
+        <p>🤲 Ya Allah, grant us Jannatul Firdaus without حساب.</p>
+
+        <p>💚 May this new Hijri year bring mercy, peace and blessings.</p>
+        <p>🌟 Ameen Ya Rabbal Alameen 🤲</p>
+    </div>
+
+    <button class="btn" onclick="showMessage()">Open Special Dua</button>
+
+    <div class="popup" id="popup">
+        🤲 May Allah bless your life with peace, success and endless mercy this year. Ameen 🌙✨
+    </div>
+
+</div>
+
+<script>
+function showMessage(){
+    document.getElementById("popup").style.display="block";
+}
+
+// stars
+for(let i=0;i<70;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.innerHTML="✦";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    star.style.fontSize=(Math.random()*12+6)+"px";
+    star.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
